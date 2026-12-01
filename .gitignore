@@ -33,3 +33,5 @@ frontend/dist/
 frontend/test-results/
 frontend/playwright-report/
 node_modules/
+.DS_Store
+**/.DS_Store
