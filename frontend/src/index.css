@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+body {
+  background:
+    radial-gradient(circle at 0% 0%, #e0e7ff 0, transparent 40rem),
+    radial-gradient(circle at 100% 30%, #cffafe 0, transparent 35rem),
+    #f8fafc;
+  min-height: 100vh;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise { animation: rise 0.4s ease-out both; }
+}
