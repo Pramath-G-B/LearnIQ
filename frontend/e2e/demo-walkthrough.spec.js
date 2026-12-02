@@ -33,16 +33,17 @@ test("Demo walkthrough: mixed correct, follow-up remediation, and skipped questi
   test.setTimeout(300_000);
 
   await page.goto("http://localhost:5173");
-
+  await page.pause();
   const startButton = page.getByRole("button", { name: /start/i });
   await expect(startButton).toBeEnabled({ timeout: 15_000 });
   await startButton.click();
-
+  await page.pause();
   const progressText = await page.getByText(/Question 1 of \d+/).textContent();
   const totalQuestions = Number(progressText?.match(/of (\d+)/)?.[1] ?? 6);
 
   for (let i = 0; i < totalQuestions; i++) {
     await expect(page.getByText(`Question ${i + 1} of ${totalQuestions}`)).toBeVisible();
+    await page.pause();
 
     const plan = DEMO_PLAN[i];
 
@@ -58,11 +59,12 @@ test("Demo walkthrough: mixed correct, follow-up remediation, and skipped questi
     const firstTextarea = page.locator("textarea").first();
     await firstTextarea.scrollIntoViewIfNeeded();
     await firstTextarea.fill(plan.answer);
-
+    await page.pause();
     const submitFirstBtn = page.getByRole("button", { name: /submit/i }).first();
     await submitFirstBtn.scrollIntoViewIfNeeded();
     await expect(submitFirstBtn).toBeEnabled({ timeout: 10_000 });
     await submitFirstBtn.click();
+    await page.pause();
 
     await expect(page.getByText("First attempt")).toBeVisible({ timeout: 90_000 });
 
@@ -73,12 +75,12 @@ test("Demo walkthrough: mixed correct, follow-up remediation, and skipped questi
       const followUpTextarea = textareas.nth(1);
       await followUpTextarea.scrollIntoViewIfNeeded();
       await followUpTextarea.fill(plan.followUpAnswer);
-
       const followUpSubmitBtn = page.getByRole("button", { name: /submit/i }).last();
       await followUpSubmitBtn.scrollIntoViewIfNeeded();
       await expect(followUpSubmitBtn).toBeEnabled({ timeout: 10_000 });
+      await page.pause();
       await followUpSubmitBtn.click();
-
+      await page.pause();
       await expect(page.getByText("Follow-up attempt")).toBeVisible({ timeout: 90_000 });
     }
 
