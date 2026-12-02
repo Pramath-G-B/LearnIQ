@@ -159,6 +159,8 @@ export default function App() {
               topics={topics}
               mastery={mastery}
               attempted={attempted}
+              questions={questions ?? []}
+              attempts={attempts}
               onRestart={() => setScreen("welcome")}
             />
           )}
